@@ -1,0 +1,2236 @@
+////Q2:Write a constraint to generate below pattern 1234554321
+
+// class packet;
+//   rand int a[10];
+//   constraint x{ foreach(a[i]){
+//     if(i<5)
+//       a[i]==i+1;
+//     else
+//       a[i]==a.size -i;
+//   }
+//               }
+    
+//     function void post_randomize();
+//                $display("a=%0p", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+//                    pac=new();
+//                    assert(pac.randomize());
+//                  end
+//                endmodule
+               
+               ////Q3:Write a constraint to generate below pattern 9 19 29 39 49 59 69 79
+// class packet;
+//   rand int a[10];
+//   constraint x{ foreach(a[i]){
+//     a[i]== (i*10)+9;
+//               }
+//                         }
+    
+//     function void post_randomize();
+//                $display("a=%0p", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+//                    pac=new();
+//                    assert(pac.randomize());
+//                  end
+//                endmodule
+
+////Q4:write a constraint to generate below pattern 5-10 15-20 25-30
+
+
+// class packet;
+//   rand int a[10];
+//   constraint x{ foreach(a[i]){
+//     if(i%2==0)
+//       a[i]== (i*5)+5;
+//     else 
+//       a[i]== -5*(i+1);
+      
+  
+//   }
+//                         }
+    
+//     function void post_randomize();
+//                $display("a=%0p", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+//                    pac=new();
+//                    assert(pac.randomize());
+//                  end
+//                endmodule
+               ////Q5:Write a constraaint to generate the pattern 1122334455
+
+
+// class packet;
+//   rand int a[10];
+//   constraint x{ foreach(a[i]){
+//     //a[i]== (i+2)/2;
+//     if(i%2==0)
+//       a[i]==(i+2)/2;
+//     else 
+//       a[i]==(i+1)/2;
+  
+//   }
+//                         }
+    
+//     function void post_randomize();
+//                $display("a=%0p", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+//                    pac=new();
+//                    assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+////Q6:Write a code to generate random number between 1.35 and 2.57
+
+
+
+// class packet;
+//               rand int a;
+//              real b;
+//   constraint x{ a inside {[1350:2570]};}
+  
+  
+//     function void post_randomize();
+//   b= a/1000.0;
+      
+//       $display("b=%0f", b);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+//                    pac=new();
+//                    repeat(10)begin
+//                    assert(pac.randomize());
+//                  end
+//                  end
+//                endmodule
+
+////Q7:Write a constraint to generate the pattern 0102030405.
+
+// class packet;
+//   rand int a[10];
+
+
+//   constraint x{ foreach(a[i])
+//     if(i%2==0)
+//       a[i]==0;
+//                else
+//                  a[i]== (i+1)/2;
+//               }
+  
+//     function void post_randomize();
+      
+//       $display("q=%0p", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+//                    pac=new();
+//                    assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+////Q8:Write constraint to generate random values 25,27,30,36,40,45
+//without using "set membership".
+
+
+// class packet;
+
+//   rand int a;
+//   constraint x{ a inside {[25:45]};}
+  
+//   constraint xx{ (a%9==0 || a%5==0); a %5 !=35;}
+  
+  
+//     function void post_randomize();
+      
+//       $display("q=%0p", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(10)
+//                    assert(pac.randomize());
+//                  end
+//                endmodule
+
+////Q9:Write a constraint to generate a random even number between 50 and  100
+
+// class packet;
+
+//   rand int a[];
+//   constraint xxx{ a.size ==51;}
+  
+//   constraint x{ foreach(a[i]) a[i] inside {[50:100]};}
+  
+//   constraint xx{ foreach(a[i]) a[i]%2==0;}
+  
+  
+//     function void post_randomize();
+      
+//       $display("a=%0p", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(10)
+//                    assert(pac.randomize());
+//                  end
+//                endmodule
+
+////Q10:Write a for a 32 bit rand variable such that it should have 12 number of 1's non consecutively
+
+
+// class packet;
+
+//  rand bit[31:0]a;
+//   constraint x{ $countones(a)==12;}
+  
+//   constraint xx{ foreach(a[i]){
+//     if(i>0 && a[i]==1)
+//       a[i] !=a[i-1];
+//   }
+//                }
+  
+  
+//     function void post_randomize();
+      
+//       $display("a=%b", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    assert(pac.randomize());
+//                  end
+//                endmodule
+                
+///Q11:Write a constraint to genarate FACTORIAL of first 5 even numbers and odd numbers .
+
+
+// class packet;
+
+//   rand int even[5];
+//   rand int odd[5];
+//   function int fact(int a);
+//     if(a==0)
+//       fact= 1;
+//     else 
+//       fact= a*fact(a-1);
+//   endfunction
+ 
+  
+//   constraint even_logic{  foreach(even[i])  even[i] == fact((i*1)+2);}
+//   constraint odd_logic{  foreach(odd[i])  odd[i] == fact((i+1)*2);}
+
+  
+//     function void post_randomize();
+//       $display( "even_fact=%0p", even);
+//       $display( "odd=%0p", odd);
+
+      
+//      // $display("a=%0d", fact(5));
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+////Q12: Write a constraint such that even locations contains odd numbers
+// and odd locations contains even numbers.
+
+
+// class packet;
+
+//   rand int a[];
+//   constraint x{ a.size inside {[50:100]};}
+//                                constraint xx{ foreach(a[i]) a[i] inside {[1:100]};}
+//                                constraint xxx{ foreach(a[i])
+//                                  if(i%2==0)
+//                                    a[i]%2==1;
+//                                               else 
+//                                                 a[i]%2==0;
+//                                              }
+  
+
+  
+//     function void post_randomize();
+    
+
+      
+//       $display("a=%0p", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+////Q13: Write a SystemVerilog program to randomize a 32-bit variable, but only randomize the 12th bit.
+
+
+
+// class packet;
+//   rand bit[31:0] a;
+  
+//   constraint x{ foreach(a[i])
+//     if(i==12)
+//       a[i] inside {[0:1]};
+//               else 
+//                 a[i]==0;
+//               }
+
+  
+//     function void post_randomize();
+    
+
+      
+//       $display("a=%b", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(10)              assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+/*
+//Q14:Write a constraint on two dimensional array for generating even
+numbers in the first 4 locations and odd numbers in the next 4
+locations.Also the even number should be in multiple of 4 and odd number
+should be multiple of 3.
+*/
+
+// class packet;
+//   rand int a[2][4];
+  
+//   constraint xx{ foreach(a[i,j]) a[i][j] inside {[1:100]};}
+  
+  
+//   constraint x{ foreach(a[i,j])
+//     if(i==0)
+//       a[i][j]%4==0;
+//                else if(i==1)
+//                  a[i][j] %2 !=0 && a[i][j]%3==0;
+//               }
+  
+  
+//     function void post_randomize();    
+//       $display("a=%0p", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(10)              assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+////Q15:Constraint to generate bit[7:0] array1[10] with unique values and also multiple of 3
+
+
+// class packet;
+
+//   rand bit[7:0] a[10];
+//   constraint x{ foreach(a[i,j]){
+//     a[i]%3==0;
+//     if( i !=j)
+//       a[i] != a[j];
+//   }
+//               }
+               
+  
+//     function void post_randomize();
+//                foreach(a[i])
+//                  $display("a=%0p", a[i]);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+///Q16:Write a constraint to generate unique numbers in an array without using unique keywords
+
+// class packet;
+
+//   rand int a[10];
+
+//   constraint xx{ foreach(a[i]) a[i] inside {[1:100]};}
+  
+//   constraint x{   foreach(a[i])
+//     foreach(a[j])
+//     if( i !=j)
+//       a[i] != a[j];
+  
+//               }
+               
+  
+//     function void post_randomize();
+//          $display("a=%0p", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+///Q18:Write a constraint to generate prime numbers between the range of 1 to 100.
+
+
+// class packet;
+
+
+//   rand int a;
+  
+//   constraint xx{ a inside {[1:100]};}
+  
+//   function int prime(int a);
+//     if(a<2)begin
+//       return  0;
+//     end
+//     for(int i=2; i<a; i++)begin
+//       if(a%i==0)
+//         return 0;
+//     end
+//     return a;
+//   endfunction
+  
+               
+  
+//     function void post_randomize();
+      
+        
+//       $display("a=%0p", prime(a));
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(10)
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+////Q19:Write a constraint to generate a variable with 0-31 bits should be 1, 32-61 bits should be 0
+
+
+
+// class packet;
+
+
+//   rand bit [61:0] a;
+  
+//   constraint x{ foreach(a[i])
+//     if(i<32)
+//       a[i]==0;
+//                else 
+//                  a[i]==1;
+//               }
+  
+ 
+  
+               
+  
+//     function void post_randomize();
+      
+        
+//       $display("a=%b", a);
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+/*
+//Q20:Write a constraint to generate consecutive elements using Fixed
+size array and also write the constraint to generate non consecutive
+elements
+*/
+
+
+
+
+
+// class packet;
+
+//   rand int cons[10];
+//   rand int non_cons[10];
+  
+//   constraint range { foreach(cons[i]){
+//     cons[i] inside {[0:100]};
+//     non_cons[i] == cons[i];
+//   }
+//                    }
+  
+//   constraint conss{ foreach(cons[i])
+    
+//       cons[i] ==i;
+//                   }
+//   constraint non_conss{ foreach(non_cons[i])
+//     if(i>0)
+//       non_cons[i] != non_cons[i-1];
+//                      }
+               
+  
+//     function void post_randomize();
+      
+        
+//       $display("cons=%0p", cons);
+//       $display("non_cons=%0p", non_cons);
+
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+///Q21:write a constraint to randmoly genrate 10 unquie numbers between 99 to 100.
+
+
+
+
+// class packet;
+
+//   rand int a[10];
+//   real b[10];
+  
+  
+//   constraint range { foreach(a[i]) a[i] inside {[990:1000]};}
+  
+//   constraint lo{ foreach(a[i]) 
+//     foreach(a[j])
+//     if( i !=j)
+//       a[i] !=a[j];
+  
+//   }
+               
+  
+//     function void post_randomize();
+//     foreach(a[i])begin
+//       b[i] = a[i]/100.0;
+//     end
+        
+//     $display("a=%0p", a);
+//     $display("b=%0p", b);
+
+//                endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+/*
+//Q22:Write a constraint sunch that array size between 5 to 10 values of
+the array are in asscending order.
+//In this program Iam going to use extern constraint.
+*/
+
+
+// class packet;
+
+//   rand int a[];
+  
+//   constraint x{  a.size() inside {[5:10]};}
+  
+//   constraint xxx{ foreach(a[i]) a[i] inside {[1:100]};}
+  
+//   constraint xx{ foreach(a[i])
+//     if(i>0)
+//       a[i] > a[i-1];
+//                }
+  
+//     function void post_randomize();       
+//     $display("a=%0p", a);
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+//Q23:Write a constraint to generate even numbers should in the range of
+// 10 to 30 using Fixed size array, Dynamic array & Queue.
+
+
+// class packet;
+
+//   rand int fixed[10];
+//   rand int dynamic[];
+//   rand int queue[$];
+  
+//   constraint xx{ dynamic.size ==10; 
+//                   queue.size ==10;
+//                }
+//   constraint xxx{ foreach(fixed[i]){ 
+//                                     fixed[i] inside {[10:30]} && fixed[i]%2==0;
+//                                     dynamic[i] inside {[10:30]} && dynamic[i]%2==0;
+//                                     queue[i] inside {[10:30]} && queue[i]%2==0;
+                                    
+//                                    }
+//                 }
+  
+//     function void post_randomize();       
+//       $display("fixed=%0p dynamic=%0p queue=%0p", fixed,dynamic,queue);
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+//Q24:Write a constraint so that if we randomize a single bit variable for 10 times values should generate be like 101010101010.
+
+// class packet;
+
+//   rand bit a;
+//   bit b=1;
+//   constraint x{  a !=b;}
+ 
+  
+//     function void post_randomize();       
+//       $write("%b%b",b,a);
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(10)
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+////Q25:Write a constraint to demonstrate solve before constraint.
+
+
+// class packet;
+
+//  rand int a;
+//  rand bit b;
+//   constraint x{ b==1 ->  a inside {[1:100]};
+//                solve b before a;
+//               }
+  
+//     function void post_randomize();       
+//       $write("b=%0d a=%0d",b,a);
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(10)
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+////26.Write a code to generate unique elements in an array without using unique keyword and constraints.
+
+// class packet;
+//   rand int a[10];
+//   constraint aa{ foreach(a[i]) a[i] inside {[1:100]};}
+  
+//   constraint x{ foreach(a[i]) 
+//     foreach(a[j])
+      
+//       if(i !=j )
+//         a[i] !=a[j];
+//               }
+
+//     function void post_randomize();       
+//       $display("a=%0p",a);
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+////27.Write a constraint for 2D dynamic array to print consecutive elements.
+
+
+// class packet;
+//   rand int a[][];
+//   constraint x{  a.size ==3;
+//                foreach(a[i]) a[i].size inside {[3:5]};}
+//   constraint xx{ foreach(a[i,j])
+//     a[i][j] ==i+j;
+//                }
+
+//     function void post_randomize();       
+//       $display("a=%0p",a);
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+/*
+//28.Constraint to check whether the randomized number is palindrome or
+not
+//Ans:
+//Palindrome_number:A palindrome number is a number that remains the
+same when digits are reversed.
+// */
+
+// class packet;
+ 
+//  int a=121;
+  
+
+//     function void post_randomize();       
+//       int carry, sum,temp;
+//       temp=a;
+//       for(int i=0; i<3; i++)begin
+//           carry=a%10;
+//         sum = (sum*10)+carry;
+//          a= a/10;
+//       end
+//       if( sum==temp)
+//         $display(" Got palindrome number sum=%0d a=%0d", sum,temp);
+//       else
+//         $display(" NOT Got palindrome number sum=%0d a=%0d", sum,temp);
+
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+//
+/*
+//29.Write a constraint to display the fibonacci sequence.
+//Ans:
+//Fibonacci sequence:The next number is found by adding up the two
+numbers before i
+
+*/
+
+// class packet;
+ 
+//   rand int a[10];
+//   constraint ran{ foreach(a[i]) a[i] inside {[1:100]};}
+                                             
+// //   constraint x{ foreach(a[i])
+// //     if(i>2)
+// //       a[i] == a[i-1]+a[i-2];
+// //               }
+
+//   constraint xx{ foreach(a[i]){
+//     if(i==0)
+//       a[i]==1;
+//     else if(i==1)
+//       a[i]==1;
+//     else
+//       a[i]== a[i-1]+a[i-2];
+//   }
+//                }
+//     function void post_randomize();       
+  
+//       $display(" a=%0p", a);
+      
+
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+/*
+//30.Write a code to check whether the randomized number is an armstrong
+number or not.
+//Ans:
+//Armstrong number:An Armstrong number is one whose sum of digits raised
+to the power three equals the number itself.For example 371 is an
+Armstrong number because 3**3 + 7**3 + 1**3 = 371.
+*/
+
+
+// class packet;
+//   int a=371;
+               
+//     function void post_randomize();       
+//       int rem,sum,temp;
+//        temp=a;
+//       for(int i=0; i<3; i++)begin
+//          rem= a%10;
+//         sum= sum+(rem**3);
+//         a= a/10;
+//       end
+//       if( sum==temp)
+//         $display("[ARMSTRONG_NUMBER] sum=%0d temp=%0d", sum,temp);
+//       else
+//         $display("[NOT_ARMSTRONG_NUMBER] sum=%0d temp=%0d", sum,temp);
+
+        
+       
+
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+////Q31:Write a constraint so that the elements in two queues are different.
+
+
+// class packet;
+  
+//   rand int que[$];
+//   rand int que1[$];
+  
+//   constraint xx{ foreach(que[i]){ que[i] inside {[1:20]};
+//                                  que1[i] inside {[1:20]};
+//                                 }
+//                }
+  
+//   constraint x{ que.size ==10;
+//                que.size == que1.size();
+//                foreach(que[i]){
+//                  !(que[i] inside {que1});
+//               }
+                 
+//               }
+  
+               
+//     function void post_randomize();              
+//                $display("que=%0p que1=%0p", que, que1);
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+
+
+////Q32:Constraint for 0-100 range is 70% and 101-255 range is 30%.
+
+
+
+// class packet;
+//   rand int a;
+//   constraint x{ foreach(a[i])
+//     a[i] inside {[0:255]};}
+  
+//   constraint xx{ a dist { [0:100]:=70, [101:255]:=30};}
+
+//     function void post_randomize();              
+//       $display("a=%0d", a);
+//     endfunction
+               
+//                endclass
+               
+    
+//                module tab;
+//                  int count_less_than_100, count_more_then_100;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(10)begin
+//                 assert(pac.randomize());
+//                    if(pac.a<100)
+//                      count_less_than_100= count_less_than_100+1;
+//                    else if(pac.a >100)
+                 
+//                      count_more_then_100= count_more_then_100+1;
+//                    end
+//                    $display("count_less_than_100 =%0d , count_more_than_100=%0d", count_less_than_100,count_more_then_100);
+                   
+//                  end
+//                endmodule
+
+
+
+///Q33:Write a constraint for 16-bit variable such that no two consecutive ones should be generated.
+
+
+// class packet;
+//   rand bit [15:0] a;
+//   constraint xx{ foreach(a[i])
+//     if(i>0)
+//     a[i] !=a[i-1];
+//                }
+
+//     function void post_randomize();              
+//       $display("a=%b", a);
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+
+
+
+/*
+//Q34:Write a constraint to generate 32 bit number with 1 bit high using
+$onehot().
+//Ans:
+//$onehot(expression):It returns true if exactly one bit of expression
+is high
+*/
+
+
+// class packet;
+//   rand bit [31:0] a;
+//   rand bit[3:0] power;
+  
+//   //using inbuild method
+// //   constraint x{ //$onehot(a)==1;
+// //                $countbits(a,1)==1;
+// //               }
+  
+//   // without inbuild method
+//  // constraint xx{  ( a & (a-1))==0;}
+  
+//   //using 2 power concept here
+  
+//   constraint xx{ a==2**power;}
+  
+//     function void post_randomize();              
+//       $display("a=%b", a);
+//     endfunction
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(10)
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+/*
+//Q35:Write a constraint to randomly generate unique prime numbers in an
+array between 1 and 200. The generated prime numbers should have 7 in
+it.
+*/
+
+
+
+// class packet;
+
+//   rand int a[20];
+//   constraint range{ foreach(a[i]) a[i] inside {[1:200]};}
+  
+//   function int prime( int a);
+//     if(a<2)begin
+//       return 0;
+//     end
+//       for(int i=2; i<a; i++)begin
+//         if(a%i==0)
+//           return 0;
+//       end
+//       return a;
+//       endfunction
+      
+//       function void post_randomize();
+//         foreach(a[i])begin
+//           if(a[i]%10==7)
+//           $display("prime_number=%0p", prime(a[i]));
+//                  end
+//       endfunction
+                 
+    
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+////Q36:Write a constraint on a 16 bit rand vector to generate alternate pairs of 0's and 1's.
+//Ans:Ex:0011.. or 1100.
+
+
+
+// class packet;
+//   rand bit[15:0]a;
+//   rand bit sel;
+  
+// //   //logic one 
+// //   constraint xx{ foreach(a[i]){
+// //     if(sel==0)
+// //     if(i%4==1 || i%4==0)
+// //       a[i] ==1;
+// //                 else
+// //                   a[i] ==0;
+    
+// //     else
+// //         if(i%4==1 || i%4==0)
+// //           a[i] ==0;
+// //                 else
+// //                   a[i] ==1;
+               
+// //                }
+// //                }
+//     //other logic     
+  
+//   constraint xx{ foreach(a[i])
+//     if(i<15)
+//       if(i%2==0)
+//         a[i] ==a[i+1];
+//                 else 
+//                   a[i] != a[i+1];
+//                }
+                 
+
+//       function void post_randomize();
+//         $display("a=%b",a);
+//       endfunction
+                 
+    
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(10)
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+
+// /*
+// //Q37.Assume that you have two properties
+// //rand bit[7:0]a and rand bit[2:0]b
+// //The range of values for b are 3,4,7
+// //if b==3,the number of ones in the 'a' must be 4.
+// //if b==4,the number of ones in the 'a' must be 5.
+// //if b==7,the number of ones in the 'a' must be 8
+// */
+
+
+
+
+// class packet;
+//   rand bit [7:0] a;
+//   rand bit [2:0] b;
+//   rand bit[3:0] ones[7:0];
+  
+//   //logic one with inbuild method
+// //   constraint x{ 
+// //     if(b==3)
+// //       $countones(a)==4;
+// //     else if(b==4)
+// //       $countones(a)==5;
+// //     else if( b==7)
+// //       $countones(a)==8;
+// //   }
+  
+  
+//   // without inbuild method
+//   constraint xxxa{ foreach(a[i])
+//     a[i]== ones[i];}
+  
+  
+//   constraint xxxx{ b inside { 3,4,7};}
+  
+//     constraint x{ 
+//     if(b==3)
+//        ones.sum ==4;
+//     else if(b==4)
+//        ones.sum==5;
+//     else if( b==7)
+//       ones.sum==8;
+//   }
+      
+      
+                 
+
+//       function void post_randomize();
+//         $display("b==%0d a=%b",b,a);
+//       endfunction
+                 
+    
+               
+//                endclass
+               
+//                module tab;
+//                  packet pac;
+                 
+//                  initial begin
+                   
+//                    pac=new();
+//                    repeat(20)
+//                 assert(pac.randomize());
+//                  end
+//                endmodule
+
+
+
+///Q38.Write a constraint such that sum of any three consecutive elements
+//in an array should be an even number.
+
+
+// class packet;
+//   rand int a[10];
+//   constraint range { foreach(a[i]) a[i] inside {[1:100]};}
+  
+
+  
+//   constraint sj{ foreach(a[i]) 
+//     if(i>1)
+//      (a[i]+a[i-1]+a[i-2])%2==0;
+              
+//                }
+  
+
+ 
+//   function void post_randomize();
+//     $display("a=%0p",a);
+//   endfunction
+// endclass
+
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(100)
+//     pac.randomize();
+//   end
+// endmodule 
+
+
+/*
+/Q39:Write a constraint for two random variables such that one variable
+should not match with the other & the total number of bits toggled in
+one variable should be 5 w.r.t the other.
+*/
+
+
+
+// class packet;
+//   rand bit[9:0] a,b;
+//   constraint x{ $countones(a)==5;
+//                 a !=b;
+//               }
+  
+
+ 
+//   function void post_randomize();
+//     $display("a=%b b=%b",a,b);
+    
+//     if( $countones(a) == $countones(b))
+//       $display("[TEST_Fail] if both mathced ones");
+//     else
+//       $display("[TEST_PASS] if both not metched one's");
+//   endfunction
+// endclass
+
+
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(100)
+//     pac.randomize();
+//   end
+// endmodule 
+
+
+
+//  /Q40.Write a constraint such that when rand bit[3:0] a is randomized,the value of "a" should not be same as 5 previous occurrences of the value of "a".
+
+
+
+
+// class packet;
+  
+//   rand bit [3:0] a;
+//    int que[$];
+  
+//   constraint x{ !( a inside {que});}
+  
+
+  
+
+ 
+//   function void post_randomize();
+//           que.push_front(a);
+
+//     if(que.size == 6)
+//       que.pop_back();
+    
+//     $display("a=%0d que=%0p",a,que);
+//   endfunction
+// endclass
+
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+
+
+////Q41.Write a code to have the cyclic randomization behaviour without using the randc keyword.
+
+
+// class packet;
+  
+//   rand bit [1:0] a;
+//    int que[$];
+  
+//   constraint x{ !( a inside {que});}
+ 
+//   function void post_randomize();
+//           que.push_front(a);
+
+//     if(que.size == 4)
+//       que={};
+    
+//     $display("a=%0d que=%0p",a,que);
+//   endfunction
+// endclass
+
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+/*
+//Q42:Write constraint for payload such that the size should be randomly
+generated in between 11 and 22 and each value of the payload should be
+grater than previous value by 2.
+*/
+
+
+// class packet;
+//   rand int  payload[];
+  
+//   constraint sds{ foreach(payload[i]) payload[i] inside {[1:100]};}
+  
+//   constraint x{ payload.size() inside {[11:22]};}
+  
+//   constraint xx{ foreach(payload[i])
+//     if(i>0)
+//       payload[i] == payload[i-1]+2;
+//                }
+  
+ 
+ 
+//   function void post_randomize();
+       
+//     $display("payload=%0p",payload);
+//   endfunction
+// endclass
+
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+///43.Write a constraint to print unique elements in a 2D array without using unique keyword.
+
+
+
+// class packet;
+//   rand int a[][];
+  
+//   constraint x{ a.size ==3;
+//                foreach(a[i]) a[i].size ==4;}
+//   constraint range { foreach(a[i]) foreach(a[j]) a[i][j] inside {[1:100]};}
+  
+//   constraint xxx{ foreach(a[i])
+//     foreach(a[j])
+//       foreach(a[k])
+//         foreach(a[m])
+//     if((i==k)  != (j==m))
+//       a[i][j] !=a[k][m];
+//                 }
+ 
+ 
+//   function void post_randomize();
+       
+//     $display("a=%0p",a);
+//   endfunction
+// endclass
+
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+////44.Sorting the elements in the dynamic array using constraints.
+
+// class packet;
+//   rand int a[];
+  
+//   constraint x{ a.size ==10;}
+  
+//   constraint kj{ foreach(a[i]) a[i] inside {[1:100]};}
+  
+  
+//   //sorting in accending order
+  
+// //   constraint xx{ foreach(a[i])
+// //     if(i>0)
+// //       a[i] >a[i-1];
+// //                }
+  
+
+  
+ 
+//   function void post_randomize();
+//       //using swaping method
+//     $display("before swaping a=%0p",a);
+
+//     for(int i=0; i<a.size; i++)begin
+//         for(int j=i+1; j<a.size; j++)begin
+//           if(a[i] > a[j])begin
+//             a[i] = a[i]+a[j];
+//           a[j] = a[i]-a[j];
+//           a[i] = a[i]-a[j];
+//           end
+//         end
+//       end
+       
+//     $display("a=%0p",a);
+//   endfunction
+// endclass
+
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+////Q45:Write a constraint to generate 1221122112211.....
+
+class packet;
+  rand int a[];
+  
+  constraint x{ a.size ==10;}
+  
+  constraint kjk{ foreach(a[i]) {
+    if( i%4==0 || i%4==3)
+      a[i] == 1;
+    else 
+      a[i]==2;
+  }
+                }
+ 
+  function void post_randomize();     
+    $display("a=%0p",a);
+  endfunction
+endclass
+
+
+module tab;
+  packet pac=new();
+  initial begin
+    pac.randomize();
+  end
+endmodule
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
