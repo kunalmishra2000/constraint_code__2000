@@ -1,0 +1,749 @@
+//Q9. Write a constraint for a variable such that the number of ones depends on the value of   another variable. 
+
+// class packet;
+  
+//   rand bit[2:0] a;
+//   rand bit[31:0] b;
+  
+//   constraint  x{ $countones(b)==a;}
+  
+  
+//   function void post_randomize();
+//     $display("a=%0d b=%b", a,b);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+// Q47. Write a constraint for a dynamic array where every element is a multiple of its index  
+// (starting from index 1). 
+
+
+// class packet;
+  
+//   rand int a[];
+//   constraint x{ a.size ==10;}
+  
+//   constraint xx{
+//     foreach(a[i])
+//       if(i>1)
+//         a[i]%i==0;
+//   }
+  
+  
+//   function void post_randomize();
+//     $display("a=%0p", a);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     pac.randomize();
+//   end
+// endmodule
+   
+// Q45. Write a constraint to generate a 64-bit number where only the lower and upper 8 bits 
+// are /random and the rest are zeros. 
+
+
+
+// class packet;
+  
+//   rand bit[64:0] a;
+//   constraint x{ foreach(a[i]){
+//     if(i <8) //lower 8 bit
+//       a[i] inside {[0:1]};
+//                else if( i> 56)
+//                  a[i] inside {[0:1]};
+//                else 
+//                  a[i]==0;
+//               }
+//               }
+//   function void post_randomize();
+//     $display("a=%b", a);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     pac.randomize();
+//   end
+// endmodule
+
+//   Q48. Write a constraint for generating a Gray code sequence of 5 bits. 
+
+
+// class packet;
+//   rand bit [0:4] binary;
+//   rand bit [0:4] gray;
+  
+//   constraint x{ foreach(binary[i])
+//     if(i==0)
+//       gray[0]==binary[0];
+//     else 
+//       gray[i] == binary[i] ^ binary[i-1];
+//               }
+  
+//   function void post_randomize();
+//     $display("binary=%b gray=%b", binary,gray);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+               
+// Q49. Write a constraint such that all elements in an array are powers of 2 and sorted in descending order. 
+
+
+
+// class packet;
+//  rand int a;
+//   rand bit [2:0] b;
+  
+//   constraint x{ foreach(a[i])
+//         // using shit register logic
+//      //   a== 1<<b; //this logic shit one base on b value
+    
+//     //other logic 
+    
+//     //a== b !=0; (a &(a-1))==0;
+               
+//                // other logic
+//     //$onehot(a);
+//                //other logic
+//                //$countbits(a,1)==1;
+               
+              
+//               } 
+  
+//   function void post_randomize();
+//     //logic
+//   //  a= 2**b;
+//     $display("a=%b b=%0d", a,b);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+    
+//Q50. Write a constraint for a 32-bit variable such that the number of trailing zeros is  between   5 and 10.
+
+
+// class packet;
+//   rand bit [31:0] a;
+  
+//   constraint x{ foreach(a[i])
+//     if( i> 5 && i<10)
+//       a[i] inside {[0:1]};
+//                 else 
+//                   a[i]== 0;
+//               }
+  
+
+  
+//   function void post_randomize();
+//     $display("a=%b", a);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+    
+    
+//     Constraints  
+// 1. Write a class that randomizes an integer x between 0 and 100. 
+
+
+// class packet;
+//   rand bit [9:0]a;
+//   constraint xx{ a inside {[0:100]};}
+
+  
+//   function void post_randomize();
+//     $display("a=%0d", a);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+    
+    
+    
+// 2. Constrain x to be even and a multiple of 4. 
+
+// class packet;
+//   rand bit [9:0]a;
+//   constraint xx{ a inside {[0:100]};}
+  
+//   constraint xxx{   a%4==0;}
+
+  
+//   function void post_randomize();
+//     $display("a=%0d", a);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+// 3. Generate a 3D vector [3][3][3] with values between -10 and 10. 
+
+// class packet;
+//   rand int a[3][3][3];
+//   constraint xx{  foreach(a[i])
+//     foreach(a[j])
+//       foreach(a[k])
+//         a[i][j][k] inside {[-10:10]};}
+  
+//   function void post_randomize();
+//     $display("a=%0p", a);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+// 4.Ensure total sum of 3D vector is greater than zero. 
+
+
+// class packet;
+//   rand int a[3][3][3];
+  
+//     constraint x1x{  foreach(a[i])
+//     foreach(a[j])
+//       foreach(a[k])
+//         a[i][j][k] inside {[0:100]};}
+  
+//   constraint xx {
+//     a.sum() with (item.sum() with (item.sum())) > 0;
+//   }
+  
+//   function void post_randomize();
+//     $display("a=%0p", a);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+//5. Randomize a deck of 52 cards ensuring uniqueness. 
+
+
+// 6. Generate student scores (5 subjects) such that average > 60. 
+
+// class packet;
+
+//   real total;
+//   string name;
+//   function subject(string name, int math, phy,chem,hindi,english);
+//     total =  ((math+phy+chem+hindi+english)*100)/500.0;
+ 
+//     if(total>60)
+//       $display("[PERCENTAGE IS MORE THEN 60 ] name_of_STUDENT=%s and percentage of all subject =%0d", name,total);
+//     else
+//       $display("[PERCENTAGE IS LESS THEN 60]name_of_STUDENT=%s and percentage of all sunject =%0d", name,total);
+
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     pac.subject("kunal",88,99,76,11,87);
+//     //pac.post();
+//     pac.subject("RAHUL",55,33,36,42,50);
+//     //pac.post();
+//     pac.subject("SHIVAM",88,99,76,11,87);
+//     //pac.post();
+//     pac.subject("SHASHI KUMAR MISHRA",90,87,76,12,87);
+//     //pac.post();
+//   end
+// endmodule
+
+// 7. Model a transaction with type (deposit/withdraw) and amount (100-10,000). 
+
+// class packet;
+//   int  account;
+//   rand bit deposit, withdraw;
+//   rand int amount;
+  
+//   constraint x{ amount inside {[100:10000]};}
+  
+//   constraint xx{ deposit != withdraw;}
+  
+//   function bank( bit deposit, withdraw, int amount);
+//     if(deposit)
+//      account= account+amount;
+//     else if (withdraw && account >=amount)
+//       account= account-amount;
+    
+//   endfunction
+  
+      
+//   function void post_randomize();
+//     bank(deposit, withdraw, amount);
+//     $display("account=%0d amount=%0d  diposit=%b withdraw=%b ", account, amount, deposit, withdraw);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+// // 8. Randomize a dice value from 1 to 6. 
+
+
+// class packet;
+//   rand int dice;
+  
+//   constraint x{  dice inside {[1:6]};}
+                              
+ 
+  
+      
+//   function void post_randomize();
+//     $display("dice=%0d", dice);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+// 9. Create a temperature sensor class where temp ranges -40 to 125°C. 
+
+
+// class packet;
+//   rand int sensor;
+  
+//   constraint x{  sensor inside {[-40:125]};}
+                              
+ 
+  
+      
+//   function void post_randomize();
+//     $display("sencer_temp=%0d", sensor);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+ // celsius = (sensor - 32) * 5.0 / 9.0;
+
+//     pac.randomize();
+//   end
+// endmodule
+
+
+// 10. Create a vector of 10 IDs with all unique values. 
+
+// class packet;
+  
+//   rand bit[4:0]a[10];
+//   constraint x{ unique{a};}
+  
+      
+//   function void post_randomize();
+//     $display("a=%0p ", a);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+
+//     pac.randomize();
+//   end
+// endmodule
+  
+// 11. Constraint a 4-bit vector to have exactly 2 bits set. 
+
+
+// class packet;
+  
+//   rand bit[3:0] a;
+  
+//   constraint x{ foreach(a[i])
+//     if(i%2==0)
+//       a[i] == a[i+1];
+//                else 
+//                  a[0] !=a[2];
+//                              }
+  
+  
+// //  constraint x {
+// //     (a == 4'b1100) || (a == 4'b0011);
+// //   }
+  
+//   function void post_randomize();
+//     $display("a=%b ", a);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+  
+// 12. Generate random hh:mm:ss where hh<24, mm<60, ss<60. 
+
+// class packet;
+//   rand int unsigned hour,minute, second;
+  
+//   constraint x{  hour <24; minute <60; second <60;}
+   
+//   function void post_randomize();
+//     $display(" TIME = %0d:%0d:%0d", hour,minute,second);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+  
+// 13. Generate a traffic light state duration such that total = 180s. // issue
+
+// class packet;
+//   rand bit[31:0] red_time;
+//   rand bit[31:0] green_time;
+//   rand bit [31:0]yellow_time;
+//   rand int total;
+  
+//   constraint xx{ total==180;}
+  
+//   constraint x{ red_time inside {[0:59]};
+//                green_time inside {[60:120]};
+//                yellow_time inside {[121:180]};
+//          //  total==180;
+//               red_time+green_time+yellow_time==total;
+//               }
+  
+    
+  
+//   function void post_randomize();
+//     $display("traffic_light  red_time=%0d green_time=%0d yellow=%0d total=%0d ", red_time,green_time, yellow_time,total);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+// 14. Randomize dimensions of a square (side 5–20), constrain area > 100. 
+
+// class packet;
+//   rand int  square;
+//    rand int area;
+  
+//   constraint x{  square inside {[5:20]};}
+  
+//   constraint  xx{  square *square>100;}
+  
+  
+//   constraint xxx{ area== square* square;}
+    
+  
+//   function void post_randomize();
+//     $display("Area=%0d  sequre=%0d ", area,square);
+    
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+// // 15. Generate a binary tree node with key (50–200), left < root < right. 
+
+
+// class packet;
+//  rand int  unsigned root, left;
+//   rand int right;
+  
+//   constraint xx{ root inside {[50:200]};}
+  
+//   constraint xxxxxxx{ right inside {[50:200]};
+// left inside {[50:200]};}
+  
+//   constraint xxxx{ left<root; 
+//                   root <right;
+//                  }
+  
+  
+//   function void post_randomize();
+//     $display("root=%0d left=%0d, right=%0d", root,left,right);
+    
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+// 16. Ensure 3 student roll numbers are all different. 
+
+
+
+// class packet;
+//   rand int  student1, student2, student3;
+  
+//   constraint x{ student1 inside {[1:100]};
+//                student2 inside {[1:100]};
+//                student3 inside {[1:100]};
+//               }
+// //  constraint unq{ unique{student1,student2,student3};}
+  
+//   //manually 
+  
+//   constraint qwq{ student1 != student2;
+//                   student2 != student3;
+//                   student3 != student1;
+//                 }
+  
+  
+//   function void post_randomize();
+//     $display("student1=%0d student2=%0d student3=%0d", student1,student2, student3);  
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+
+// // 17. Generate a packet with addr, data, id ensuring addr % 4 == 0. 
+
+// class packet;
+  
+//   rand int addr, data,id;
+  
+//   constraint xsa{ {addr} inside {[1:100]};}
+  
+//   constraint xsa1{ {id} inside {[1:100]};}
+
+//   constraint xsa2{ {data} inside {[1:100]};}
+
+  
+//   constraint x{ addr%4==0;}
+ 
+//   function void post_randomize();
+//     $display("id=%0d addr=%0d data=%0d", id, addr, data);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+
+// 18. Create random IP address with each byte between 0–255. 
+
+// class packet;
+  
+//   rand int byte1,b2,b3,b4;
+  
+//   constraint x{ byte1 inside {[0:255]};}
+//   constraint x1{ b2 inside {[0:255]};}
+
+//   constraint x2{ b3 inside {[0:255]};}
+
+//   constraint x3{ b4 inside {[0:255]};}
+
+  
+  
+ 
+//   function void post_randomize();
+//     $display("ip_addr=%0d.%0d.%0d.%0d", byte1,b2,b3,b4);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+
+// // 19. Randomize a 4-digit pin such that it doesn’t contain repeated digits. 
+
+
+// class packet;
+  
+//   rand int b1,b2,b3,b4;
+  
+//   constraint x{ b1 inside {[0:9]};}
+//   constraint x1{ b2 inside {[0:9]};}
+
+//   constraint x2{ b3 inside {[0:9]};}
+
+//   constraint x3{ b4 inside {[0:9]};}
+
+//   constraint unq{ unique{b1,b2,b3,b4};}
+  
+  
+ 
+//   function void post_randomize();
+//     $display("pin=%0d.%0d.%0d.%0d", b1,b2,b3,b4);
+//   endfunction
+  
+// endclass
+
+// module tab;
+//   packet pac=new();
+//   initial begin
+//     repeat(10)
+//     pac.randomize();
+//   end
+// endmodule
+
+
+// 20. Create a random MAC address with valid formatting (6 bytes, each 0–255). 
+
+
+
+class packet;
+  
+  rand int b1,b2,b3,b4,b5,b6;
+  
+  constraint x{ b1 inside {[0:255]};}
+  constraint x1{ b2 inside {[0:255]};}
+
+  constraint x2{ b3 inside {[0:255]};}
+
+  constraint x3{ b4 inside {[0:255]};}
+  constraint x4{ b5 inside {[0:255]};}
+
+  constraint x5{ b6 inside {[0:255]};}
+
+
+  
+  
+ 
+  function void post_randomize();
+    $display("Mac_addr=%0d.%0d.%0d.%0d.%0d.%0d", b1,b2,b3,b4,b5,b6);
+  endfunction
+  
+endclass
+
+module tab;
+  packet pac=new();
+  initial begin
+    repeat(10)
+    pac.randomize();
+  end
+endmodule
+
